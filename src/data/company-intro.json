@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "compositionId": "CompanyIntroVideo",
+    "title": "SK인천석유화학 온보딩 30초 소개",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "durationInFrames": 900,
+    "sceneDurationInFrames": 180
+  },
+  "scenes": [
+    {
+      "id": "title",
+      "eyebrow": "WELCOME",
+      "title": "SK인천석유화학",
+      "headline": "온보딩 30초 소개",
+      "bullets": [
+        "정유와 석유화학을 잇는 수도권 핵심 생산기지",
+        "로컬 환경에서 재생성과 렌더링이 가능한 데모 영상",
+        "숫자와 키워드 중심으로 압축한 1차 소개"
+      ],
+      "highlightNumbers": [],
+      "tags": ["Incheon", "Onboarding", "Local Render"],
+      "transition": "fade"
+    },
+    {
+      "id": "overview",
+      "eyebrow": "OVERVIEW",
+      "title": "회사의 규모를 숫자로",
+      "headline": "짧게 봐도 기억에 남는 핵심 지표",
+      "bullets": [
+        "1969년 출범한 인천의 대표 에너지 기업",
+        "수도권 에너지 공급 기지 역할 수행",
+        "정유와 석유화학 사업을 함께 운영"
+      ],
+      "highlightNumbers": ["1969 설립", "27.5만 배럴/일", "매출 10.7조원"],
+      "tags": ["Founding", "Capacity", "Revenue"],
+      "transition": "slide"
+    },
+    {
+      "id": "business",
+      "eyebrow": "CORE BUSINESS",
+      "title": "정유 + 석유화학",
+      "headline": "주요 제품과 수출 경쟁력을 한 화면에",
+      "bullets": [
+        "휘발유, 경유, 항공유, 선박유 생산",
+        "파라자일렌과 벤젠 등 고부가 제품 생산",
+        "공항과 항만을 배후로 한 수출입 경쟁력 확보"
+      ],
+      "highlightNumbers": ["Fuel", "Paraxylene", "Benzene"],
+      "tags": ["Mobility", "Chemicals", "Export"],
+      "transition": "slide"
+    },
+    {
+      "id": "vision",
+      "eyebrow": "FUTURE VISION",
+      "title": "에너지 전환을 준비하는 사업 포트폴리오",
+      "headline": "다음 세대 연료와 저탄소 전환에 대응",
+      "bullets": [
+        "수소 사업 추진",
+        "열분해유 기반 리뉴어블 제품 생산 준비",
+        "SAF 등 탄소중립 수송유 공급 확대"
+      ],
+      "highlightNumbers": ["Hydrogen", "Renewable", "SAF"],
+      "tags": ["Transition", "Low Carbon", "Growth"],
+      "transition": "fade"
+    },
+    {
+      "id": "ending",
+      "eyebrow": "ENDING",
+      "title": "안전과 성장, 지역과 함께",
+      "headline": "온보딩의 시작을 여는 30초 메시지",
+      "bullets": [
+        "안전과 보건, 환경을 우선하는 운영 원칙",
+        "지역사회와 함께 성장하는 기업",
+        "함께 만드는 에너지의 미래"
+      ],
+      "highlightNumbers": ["SHE", "Community", "Future"],
+      "tags": ["Safety", "Trust", "Momentum"],
+      "transition": "fade"
+    }
+  ]
+}
