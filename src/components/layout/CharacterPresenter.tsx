@@ -1,10 +1,12 @@
-import { spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { Img, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import type { PresenterAsset } from "../../data/video-schema";
 import type { ScenePalette } from "../../styles/theme";
 import { theme } from "../../styles/theme";
 
 export const CharacterPresenter: React.FC<{
   palette: ScenePalette;
-}> = ({ palette }) => {
+  presenter: PresenterAsset;
+}> = ({ palette, presenter }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -59,43 +61,69 @@ export const CharacterPresenter: React.FC<{
           letterSpacing: 1.2,
         }}
       >
-        PRESENTER
+        {presenter.label}
       </div>
-      <div
-        style={{
-          position: "absolute",
-          inset: "86px 36px 34px",
-          borderRadius: 28,
-          border: `1px dashed ${palette.secondary}`,
-          background:
-            "linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02))",
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          left: "50%",
-          top: 132,
-          width: 138,
-          height: 138,
-          marginLeft: -69,
-          borderRadius: "50%",
-          background: `linear-gradient(180deg, ${palette.secondary} 0%, ${palette.primary} 100%)`,
-          boxShadow: `0 18px 48px ${palette.glow}`,
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          left: "50%",
-          top: 244,
-          width: 182,
-          height: 104,
-          marginLeft: -91,
-          borderRadius: "50% 50% 26% 26%",
-          background: `linear-gradient(180deg, ${palette.primary} 0%, rgba(255,255,255,0.18) 100%)`,
-        }}
-      />
+      {presenter.mode === "image" && presenter.src ? (
+        <div
+          style={{
+            position: "absolute",
+            inset: "86px 20px 24px",
+            borderRadius: 28,
+            overflow: "hidden",
+            background:
+              "linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02))",
+          }}
+        >
+          <Img
+            src={staticFile(presenter.src)}
+            alt={presenter.alt ?? presenter.label}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "contain",
+              objectPosition: "bottom center",
+            }}
+          />
+        </div>
+      ) : (
+        <>
+          <div
+            style={{
+              position: "absolute",
+              inset: "86px 36px 34px",
+              borderRadius: 28,
+              border: `1px dashed ${palette.secondary}`,
+              background:
+                "linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02))",
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              left: "50%",
+              top: 132,
+              width: 138,
+              height: 138,
+              marginLeft: -69,
+              borderRadius: "50%",
+              background: `linear-gradient(180deg, ${palette.secondary} 0%, ${palette.primary} 100%)`,
+              boxShadow: `0 18px 48px ${palette.glow}`,
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              left: "50%",
+              top: 244,
+              width: 182,
+              height: 104,
+              marginLeft: -91,
+              borderRadius: "50% 50% 26% 26%",
+              background: `linear-gradient(180deg, ${palette.primary} 0%, rgba(255,255,255,0.18) 100%)`,
+            }}
+          />
+        </>
+      )}
       <div
         style={{
           position: "absolute",
@@ -109,7 +137,7 @@ export const CharacterPresenter: React.FC<{
           lineHeight: 1.4,
         }}
       >
-        추후 캐릭터 에셋 교체 예정
+        {presenter.note}
       </div>
     </div>
   );

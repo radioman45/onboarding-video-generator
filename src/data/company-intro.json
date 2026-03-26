@@ -5,15 +5,54 @@
     "fps": 30,
     "width": 1920,
     "height": 1080,
-    "durationInFrames": 900,
     "sceneDurationInFrames": 180
   },
+  "brand": {
+    "mode": "text",
+    "label": "SK인천석유화학",
+    "src": "brand/logo.svg",
+    "alt": "SK인천석유화학 로고"
+  },
+  "presenter": {
+    "mode": "placeholder",
+    "label": "PRESENTER",
+    "note": "집 환경에서 캐릭터 에셋 교체 가능",
+    "src": "presenter/host.png",
+    "alt": "온보딩 진행자 캐릭터"
+  },
+  "audio": {
+    "enabled": false,
+    "src": "audio/company-intro-bgm.mp3",
+    "volume": 0.14,
+    "loop": true
+  },
+  "sources": [
+    {
+      "label": "매출",
+      "value": "2023년 매출 10.1165조원",
+      "asOf": "2023-12-31",
+      "source": "https://www.skincheonpetrochem.com/company/overview"
+    },
+    {
+      "label": "생산능력",
+      "value": "대기증류시설 기준 27.5만 배럴/일",
+      "asOf": "2026-03-26",
+      "source": "https://www.skincheonpetrochem.com/company/overview"
+    },
+    {
+      "label": "임직원",
+      "value": "1Q 2024 말 기준 628명",
+      "asOf": "2024-03-31",
+      "source": "https://www.skincheonpetrochem.com/company/overview"
+    }
+  ],
   "scenes": [
     {
       "id": "title",
       "eyebrow": "WELCOME",
       "title": "SK인천석유화학",
       "headline": "온보딩 30초 소개",
+      "durationInFrames": 180,
       "bullets": [
         "정유와 석유화학을 잇는 수도권 핵심 생산기지",
         "로컬 환경에서 재생성과 렌더링이 가능한 데모 영상",
@@ -28,13 +67,14 @@
       "eyebrow": "OVERVIEW",
       "title": "회사의 규모를 숫자로",
       "headline": "짧게 봐도 기억에 남는 핵심 지표",
+      "durationInFrames": 180,
       "bullets": [
         "1969년 출범한 인천의 대표 에너지 기업",
         "수도권 에너지 공급 기지 역할 수행",
-        "정유와 석유화학 사업을 함께 운영"
+        "1Q 2024 말 기준 임직원 628명"
       ],
-      "highlightNumbers": ["1969 설립", "27.5만 배럴/일", "매출 10.7조원"],
-      "tags": ["Founding", "Capacity", "Revenue"],
+      "highlightNumbers": ["1969 설립", "27.5만 배럴/일", "2023 매출 10.1조원"],
+      "tags": ["Founding", "Capacity", "Employees"],
       "transition": "slide"
     },
     {
@@ -42,6 +82,7 @@
       "eyebrow": "CORE BUSINESS",
       "title": "정유 + 석유화학",
       "headline": "주요 제품과 수출 경쟁력을 한 화면에",
+      "durationInFrames": 180,
       "bullets": [
         "휘발유, 경유, 항공유, 선박유 생산",
         "파라자일렌과 벤젠 등 고부가 제품 생산",
@@ -56,6 +97,7 @@
       "eyebrow": "FUTURE VISION",
       "title": "에너지 전환을 준비하는 사업 포트폴리오",
       "headline": "다음 세대 연료와 저탄소 전환에 대응",
+      "durationInFrames": 180,
       "bullets": [
         "수소 사업 추진",
         "열분해유 기반 리뉴어블 제품 생산 준비",
@@ -70,6 +112,7 @@
       "eyebrow": "ENDING",
       "title": "안전과 성장, 지역과 함께",
       "headline": "온보딩의 시작을 여는 30초 메시지",
+      "durationInFrames": 180,
       "bullets": [
         "안전과 보건, 환경을 우선하는 운영 원칙",
         "지역사회와 함께 성장하는 기업",

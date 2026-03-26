@@ -1,6 +1,8 @@
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { companyIntroData } from "../../data/company-intro";
 import type { ScenePalette } from "../../styles/theme";
 import { theme } from "../../styles/theme";
+import { BrandMark } from "./BrandMark";
 import { CharacterPresenter } from "./CharacterPresenter";
 
 type SceneLayoutProps = {
@@ -134,7 +136,8 @@ export const SceneLayout: React.FC<SceneLayoutProps> = ({
           <div style={{ marginTop: 46 }}>{children}</div>
         </div>
       </AbsoluteFill>
-      <CharacterPresenter palette={palette} />
+      <BrandMark brand={companyIntroData.brand} />
+      <CharacterPresenter palette={palette} presenter={companyIntroData.presenter} />
     </AbsoluteFill>
   );
 };

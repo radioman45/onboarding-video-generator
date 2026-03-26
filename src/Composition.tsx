@@ -1,15 +1,15 @@
-import { AbsoluteFill, Sequence } from "remotion";
+import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { EndingScene } from "./components/scenes/EndingScene";
 import { OverviewScene } from "./components/scenes/OverviewScene";
 import { BusinessScene } from "./components/scenes/BusinessScene";
 import { TitleScene } from "./components/scenes/TitleScene";
 import { VisionScene } from "./components/scenes/VisionScene";
 import { companyIntroData } from "./data/company-intro";
-import type { CompanyIntroScene } from "./data/video-schema";
+import type { CompanyIntroScene, ResolvedCompanyIntroScene } from "./data/video-schema";
 import { theme } from "./styles/theme";
 
 const SCENE_COMPONENTS: Record<
-  CompanyIntroScene["id"],
+  ResolvedCompanyIntroScene["id"],
   React.FC<{ scene: CompanyIntroScene; durationInFrames: number }>
 > = {
   title: TitleScene,
@@ -22,19 +22,23 @@ const SCENE_COMPONENTS: Record<
 export const CompanyIntroVideo: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: theme.colors.canvas }}>
-      {companyIntroData.scenes.map((scene, index) => {
+      {companyIntroData.audio.enabled ? (
+        <Audio
+          src={staticFile(companyIntroData.audio.src)}
+          volume={() => companyIntroData.audio.volume}
+          loop={companyIntroData.audio.loop}
+        />
+      ) : null}
+      {companyIntroData.scenes.map((scene) => {
         const SceneComponent = SCENE_COMPONENTS[scene.id];
 
         return (
           <Sequence
             key={scene.id}
-            from={index * companyIntroData.meta.sceneDurationInFrames}
-            durationInFrames={companyIntroData.meta.sceneDurationInFrames}
+            from={scene.startFrame}
+            durationInFrames={scene.durationInFrames}
           >
-            <SceneComponent
-              scene={scene}
-              durationInFrames={companyIntroData.meta.sceneDurationInFrames}
-            />
+            <SceneComponent scene={scene} durationInFrames={scene.durationInFrames} />
           </Sequence>
         );
       })}

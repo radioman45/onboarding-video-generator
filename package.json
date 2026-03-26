@@ -6,7 +6,7 @@
     "dev": "remotion studio src/index.ts",
     "dev:no-open": "remotion studio src/index.ts --no-open",
     "build": "remotion bundle src/index.ts",
-    "render:intro": "remotion render src/index.ts CompanyIntroVideo out/company-intro.mp4 --muted",
+    "render:intro": "node ./scripts/render-intro.mjs",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc --noEmit"
   },
